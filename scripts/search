@@ -1,11 +1,23 @@
 #!/bin/sh
-QUERY="$(echo '' | dmenu -p 'Type your search query here... ')"
-[ -z "$QUERY" ] && exit 0
 
-QUERY="$(printf "%s" "$QUERY" | sed 's/ /%20/g')"
+. "$(dirname "$0")/script_common.lib.sh" || exit 1
 
-SEARCH_ENGINE="https://lite.duckduckgo.com/lite/?q="
-URL="${SEARCH_ENGINE}${QUERY}"
 
-echo "$URL"
-web "$URL"
+[ -n "$DISPLAY" ] && _dmenu_interactive=1
+SEARCH_BASE_URL="https://duckduckgo.com/search?q=%s"
+
+to_search_string()
+{
+    [ -z "$1" ] && exit 1
+    s="$1" # $1 is immutable
+    while [ -n "$s" ]; do
+        c=${s%"${s#?}"}       # get 1st char
+        printf '%%%02X' "'$c" # WORKS WITH SINGLE QUOTE BUT NOT WITHOUT !?
+        s=${s#?}              # shift chars
+    done
+}
+
+ask "Search for?" search_term
+
+url="$(printf "$SEARCH_BASE_URL\n" "$(to_search_string "$search_term")")"
+web "$url"

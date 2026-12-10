@@ -32,7 +32,7 @@ ask() {
   # $1 is prompt text
   # $2 is variable name (without '$' sign)
   if [ "$_dmenu_interactive" = 1 ]; then
-    eval "$2"=\"$(echo '' | dmenu -p "$1")\"
+    eval "$2"=\"$(: | dmenu -p "$1")\"
   else
     printf "%s: " "$1"
     read -r "$2"
