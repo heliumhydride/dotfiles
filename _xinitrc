@@ -1,17 +1,40 @@
 # All commands below when Xorg is started
+
+# setup display
 xrandr -s 1920x1080
-xcompmgr &
+/home/core4/scripts/display-setup            # multimonitor
+#/home/core4/scripts/display-setup-nouveau   # multimonitor
+
+# setup keyboard
 setxkbmap fr,fr,us,ru azerty,bepo,euro,winkeys -option grp:win_space_toggle
-/usr/libexec/xfce-polkit &
+
+# x11 eyecandy
+picom -b
+#xcompmgr &
+
+# wallpapers
 /home/core4/scripts/slideshow /home/core4/pics/wallpapers &
-/home/core4/scripts/set-brightness "$(cat ~/.settings/backlight)"
-#/home/core4/scripts/display-setup-nouveau
-#/home/core4/scripts/display-setup
-#RED_TIME=1930 BLUE_TIME=0600 NIGHT_TEMP=3000 /home/core4/scripts/colortemp &
+
+# ask login when mounting
+/usr/libexec/xfce-polkit &
+
+# audio (see [1] for related)
+pulseaudio &
+
+# [laptop] set brightness according to last setup value
+#/home/core4/scripts/set-brightness "$(cat ~/.settings/backlight)"
+
+# fancy system info in dwm
 slstatus &
+
+# applets (audio, clipboard, bluetooth, storage)
+pa-applet & # [1]
 clipit &
 blueman-applet &
 udiskie -t -f filemgr -nA &
-pulseaudio &
+
+# applications on startup
 st &
+
+# the wm itself
 exec dwm
