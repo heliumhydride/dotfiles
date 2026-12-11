@@ -28,7 +28,7 @@ pulseaudio &
 slstatus &
 
 # applets (audio, clipboard, bluetooth, storage)
-pa-applet & # [1]
+pasystray & # [1]
 clipit &
 blueman-applet &
 udiskie -t -f filemgr -nA &
