@@ -1,0 +1,15 @@
+[global]
+origin = bottom-right
+offset = (10, 35)
+transparency = 40
+gap_size = 5
+frame_width = 0
+
+[notification]
+font = "Iosevka Curly" 10
+background = "#ff99ce"
+foreground = "#000000"
+
+[urgency_critical]
+background = "#ff5050"
+timeout = 0  # stays until dismissed
