@@ -87,22 +87,17 @@ else
     let $TEMPLATES_DIR = "~/.vim/templates"
 endif
 
-function Tc()
-    :r $TEMPLATES_DIR/Tc.c
-endfunction
+augroup c_template
+  autocmd!
+  autocmd BufNewFile *.c 0r $TEMPLATES_DIR/c.c
+augroup END
 
-function Tmakefile()
-    :r $TEMPLATES_DIR/Tmakefile.mk
-endfunction
+augroup html_template
+  autocmd!
+  autocmd BufNewFile *.html 0r $TEMPLATES_DIR/html.html
+augroup END
 
-function Tmakefile2()
-    :r $TEMPLATES_DIR/Tmakefile2.mk
-endfunction
-
-function Thtml()
-    :r $TEMPLATES_DIR/Thtml.html
-endfunction
-
-function Tcss()
-    :r $TEMPLATES_DIR/Tcss.css
-endfunction
+augroup css_template
+  autocmd!
+  autocmd BufNewFile *.css 0r $TEMPLATES_DIR/css.css
+augroup END
